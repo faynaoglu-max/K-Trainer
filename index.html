@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+<title>Kettlebell</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffd02e">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#161718);--karte:light-dark(#fff,#222426);--ink:light-dark(#17181a,#f3f2ee);--leise:light-dark(#5b5f63,#aeb3b7);--linie:light-dark(#d9d8d2,#3a3d40);--kb:#ffd02e;--auf:#17181a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-wrap:break-word}
+h1,h2,h3,p,ul{margin:0;padding:0}h1{font-size:34px;line-height:1.05;letter-spacing:-.02em}h2{font-size:21px;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:12px;padding:10px 16px;background:var(--linie);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.haupt{background:var(--kb);color:var(--auf);font-weight:700;font-size:20px;min-height:64px;width:100%}
+.fest{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));box-shadow:0 0 0 10px var(--bg)}
+.breit{width:100%}.text{background:none;color:var(--leise);text-decoration:underline;text-underline-offset:3px}
+.leise{color:var(--leise);font-size:15px}
+input,select,textarea{width:100%;min-height:48px;border:1px solid var(--linie);border-radius:10px;background:var(--karte);padding:8px 12px;font-size:17px}
+label{display:grid;gap:5px;font-size:15px;color:var(--leise)}
+.feld{background:var(--kb);color:var(--auf);padding:calc(18px + env(safe-area-inset-top)) 20px 22px}
+.feld>*,.inhalt{max-width:600px;margin-inline:auto}
+.inhalt{padding:20px;display:grid;gap:18px}
+.start{display:grid;grid-template-columns:1fr 150px;gap:8px;align-items:center}
+.start p{margin-top:8px}
+.kugel{display:block;width:100%}.kugel text{font-weight:800;font-size:30px;text-anchor:middle;fill:var(--kb)}
+.kgwahl{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding:8px 20px;scrollbar-width:none}
+.kgwahl button{flex:none;width:58px;padding:0;font-weight:700;color:#17181a}.kgwahl [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+ul{list-style:none}
+.plan li{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--linie)}
+.plan b{font-size:25px;line-height:1;font-variant-numeric:tabular-nums}.plan strong{display:block;font-size:19px;line-height:1.2}.plan small{color:var(--leise);font-size:14px}
+.step{display:flex;gap:6px}.step button{width:44px;min-height:44px;padding:0;font-size:22px}
+.runden{display:flex;gap:6px;margin-top:14px}.runden i{flex:1;height:10px;border-radius:5px;background:#17181a33}.runden .ok{background:#17181a}.runden .jetzt{background:#17181a88}
+.pause{text-align:center;padding-block:26px 30px}.pause b{display:block;font-size:min(34vw,170px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.pause p{font-size:19px;font-weight:600}
+.pbalken{height:12px;border-radius:6px;background:#17181a26;overflow:hidden;margin-top:18px}.pbalken i{display:block;height:100%;background:#17181a}
+.kalkopf{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center}.kalkopf button{padding:0;font-size:24px;background:#17181a1f;color:inherit}
+.kal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.kal span{text-align:center;font-size:14px;color:var(--leise)}
+.kal button{background:none;padding:0;min-height:58px;position:relative;font-size:15px;font-variant-numeric:tabular-nums;border-radius:10px}
+.kal svg{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}.kal em{position:absolute;left:0;right:0;top:55%;transform:translateY(-32%);font-style:normal}
+.kal .da em{color:#17181a;font-weight:800}.kal .heute em{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px;font-weight:800}
+.kal [aria-pressed=true]{background:var(--linie)}
+.karte{background:var(--karte);border-radius:14px;padding:16px;display:grid;gap:12px}
+.zahlen{display:grid;grid-template-columns:1fr 1fr;gap:18px}.zahlen b{display:block;font-size:38px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.balken{display:flex;align-items:end;gap:5px;height:170px;border-bottom:2px solid var(--ink)}.balken div{flex:1;max-width:52px;display:flex;flex-direction:column;justify-content:end;height:100%;text-align:center;font-size:12px;color:var(--leise)}.balken i{display:block;border-radius:5px 5px 0 0;min-height:4px}
+.zeile{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--linie)}.zeile b{font-variant-numeric:tabular-nums}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tage{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.tage button{padding:0}
+.an{background:var(--ink);color:var(--bg);font-weight:700}
+nav{position:fixed;inset:auto 0 0;background:var(--karte);border-top:1px solid var(--linie);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border-radius:0;min-height:58px;padding:4px;font-size:14px;color:var(--leise)}nav [aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 4px var(--kb)}
+.fehler{background:#b3261e;color:#fff;padding:12px 16px;border-radius:12px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav aria-label="Bereiche"><button data-act="tab" data-v="training">Training</button><button data-act="tab" data-v="kalender">Kalender</button><button data-act="tab" data-v="fortschritt">Fortschritt</button><button data-act="tab" data-v="plan">Plan</button></nav>
+<input type="file" id="datei" accept=".json,application/json" hidden>
+<script src="app.js"></script>
+</body>
+</html>
